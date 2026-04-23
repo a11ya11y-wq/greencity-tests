@@ -1,5 +1,4 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 
 from pages.components.base_component import BaseComponent
 
@@ -12,11 +11,11 @@ class EventCardComponent(BaseComponent):
         super().__init__(root)
 
     def get_more_btn(self):
-        return self.wait.until(EC.element_to_be_clickable(self.more_btn_locator))
+        return self.get_element(self.more_btn_locator, "clickable")
 
     def click_more_btn(self):
         self.get_more_btn().click()
 
     def get_card_title(self):
-        title = self.wait.until(EC.visibility_of_element_located(self.card_title_locator))
+        title = self.get_element(self.card_title_locator, "visibility")
         return title.text

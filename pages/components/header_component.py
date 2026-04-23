@@ -1,5 +1,4 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 
 from pages.components.base_component import BaseComponent
 
@@ -13,14 +12,14 @@ class HeaderComponent(BaseComponent):
         super().__init__(root)  # виклик конструктора батьківського класу
 
     def get_sign_in_btn(self):
-        return self.wait.until(EC.element_to_be_clickable(self.sign_in_button_locator))
+        return self.get_element(self.sign_in_button_locator, "clickable")
 
     def click_sign_in(self):
         btn = self.get_sign_in_btn()
         btn.click()
 
     def get_events_link(self):
-        return self.wait.until(EC.element_to_be_clickable(self.events_link_locator))
+        return self.get_element(self.events_link_locator, "clickable")
 
     def navigate_events_page(self):
         events_link = self.get_events_link()

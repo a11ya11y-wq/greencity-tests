@@ -1,12 +1,9 @@
-import os
 import unittest
 
 from dotenv import load_dotenv
 from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
+from config import Config
 from pages.base_page import BasePage
 from pages.create_event_page import CreateEventPage
 from pages.event_details_page import EventDetailsPage
@@ -16,16 +13,16 @@ load_dotenv()
 
 
 class TestGreenCityEventsPage(unittest.TestCase):
-    BASE_URL = "https://www.greencity.cx.ua/#/greenCity/events"
-    USER_EMAIL = os.getenv("GC_EMAIL")
-    USER_PASSWORD = os.getenv("GC_PASSWORD")
+    BASE_URL = Config.BASE_UI_URL
+    USER_EMAIL = Config.USER_EMAIL
+    USER_PASSWORD = Config.USER_PASSWORD
 
     def setUp(self):
         options = webdriver.ChromeOptions()
 
         self.driver = webdriver.Chrome(options=options)
 
-        self.wait = WebDriverWait(self.driver, 10)
+        # self.wait = WebDriverWait(self.driver, 10)
         self.driver.maximize_window()
         self.driver.get(self.BASE_URL)
 
@@ -44,8 +41,8 @@ class TestGreenCityEventsPage(unittest.TestCase):
 
         if email is None and password is None:  # Якщо тест негативний ми пропукаємо клік по кнопці входу
             page.login_modal.click_sbt_btn()
+            page.login_modal.wait_until_closed()
 
-            page.wait.until(EC.invisibility_of_element_located((By.TAG_NAME, "app-auth-modal")))
             page.header.navigate_events_page()
         else:
             pass

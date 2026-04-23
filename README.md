@@ -45,7 +45,11 @@ pip install -r requirements.txt
 
 
 ```
-GC_EMAIL=your_email@example.com
-GC_PASSWORD=YourSecretPassword123!
+USER_EMAIL=example@gmail.com
+USER_PASSWORD=secretpassword
+
+BASE_UI_URL=https://www.greencity.cx.ua/#/greenCity/events
+EXPLICIT_WAIT_TIMEOUT=10
+HEADLESS_MODE=False
 ```
 Важливо: Файл .env додано до .gitignore, щоб уникнути витоку паролів у публічний репозиторій.

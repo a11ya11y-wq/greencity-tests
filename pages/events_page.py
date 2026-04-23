@@ -1,5 +1,4 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 from pages.components.event_card_component import EventCardComponent
@@ -16,26 +15,26 @@ class EventsPage(BasePage):
         super().__init__(driver)
 
     def get_list_view_btn(self):
-        return self.wait.until(EC.element_to_be_clickable(self.list_view_locator))
+        return self.get_element(self.list_view_locator, "clickable")
 
     def switch_to_list_view(self):
         self.get_list_view_btn().click()
 
     def get_grid_view_btn(self):
-        return self.wait.until(EC.element_to_be_clickable(self.grid_view_locator))
+        return self.get_element(self.grid_view_locator, "clickable")
 
     def switch_to_grid_view(self):
         self.get_grid_view_btn().click()
 
     def get_create_event_btn(self):
-        return self.wait.until(EC.element_to_be_clickable(self.create_event_btn_locator))
+        return self.get_element(self.create_event_btn_locator, "clickable")
 
     def click_create_event_btn(self):
         self.get_create_event_btn().click()
 
     def get_event_container_class(self):
-        return self.wait.until(EC.visibility_of_element_located(self.event_container_locator)).get_attribute("class")
+        return self.get_element(self.event_container_locator, "visibility").get_attribute("class")
 
     def get_all_events_cards(self) -> list[EventCardComponent]:
-        card_nodes = self.wait.until(EC.visibility_of_all_elements_located(self.event_cards_locator))
+        card_nodes = self.get_element(self.event_cards_locator, "all_visibility")
         return [EventCardComponent(node) for node in card_nodes]

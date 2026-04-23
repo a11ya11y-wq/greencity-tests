@@ -1,13 +1,9 @@
 from selenium.webdriver.remote.webelement import WebElement
-from selenium.webdriver.support.ui import WebDriverWait
+from pages.base_actions import BaseActions
 
-
-class BaseComponent:
+class BaseComponent(BaseActions):
 
     def __init__(self, root: WebElement):
         self.node = root
 
-        # Автоматично дістає посилання на драйвер з самого елемента
-        self.driver = root.parent  # Те саме що ми передамо драйвер як аргумент
-
-        self.wait = WebDriverWait(self.driver, 10)
+        super().__init__(root.parent)

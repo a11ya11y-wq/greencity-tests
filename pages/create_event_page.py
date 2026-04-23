@@ -1,5 +1,4 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 
@@ -13,12 +12,12 @@ class CreateEventPage(BasePage):
         super().__init__(driver)
 
     def get_page_title(self):
-        page_title = self.wait.until(EC.visibility_of_element_located(self.page_title_locator))
+        page_title = self.get_element(self.page_title_locator, "visibility")
         return page_title.text
 
     def fill_title_field(self, title):
-        title_field = self.wait.until(EC.visibility_of_element_located(self.title_field_locator))
+        title_field = self.get_element(self.title_field_locator, "visibility")
         title_field.send_keys(title)
 
     def is_publish_button_enabled(self):
-        return self.wait.until(EC.visibility_of_element_located(self.publish_btn_locator)).is_enabled()
+        return self.get_element(self.publish_btn_locator, "visibility").is_enabled()
