@@ -2,11 +2,11 @@
 
 **Автор:** [Коляда Юрій]
 
-**Статус проєкту:** [HW] selenium + python + POM
+**Статус проєкту:** [HW] selenium + python + POM + pytest
 
 ## 📌 Опис проєкту
 Цей проєкт містить автоматизовані UI-тести для сторінки **Events** еко-платформи GreenCity. 
-Тести написані на мові Python з використанням бібліотеки Selenium WebDriver та вбудованого фреймворку `unittest`.
+Тести написані на мові Python з використанням бібліотеки Selenium WebDriver та `pytest`.
 
 🔗 **Сторінка для тестування:** [GreenCity Events](https://www.greencity.cx.ua/#/greenCity/events)
 

@@ -1,5 +1,7 @@
 from selenium.webdriver.remote.webelement import WebElement
+
 from pages.base_actions import BaseActions
+
 
 class BaseComponent(BaseActions):
 
