@@ -1,5 +1,6 @@
 from typing import Literal, Union
 
+import allure
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -19,6 +20,7 @@ class BaseActions:
             timeout = Config.EXPLICIT_WAIT_TIMEOUT
         return WebDriverWait(self.driver, timeout)
 
+    @allure.step("Getting element {locator} with condition: {condition}")
     def get_element(self, locator, condition: WaitCondition = "visibility", timeout=None) -> WaitResult:
         conditions = {
             "visibility": EC.visibility_of_element_located,
